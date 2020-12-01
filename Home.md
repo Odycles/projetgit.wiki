@@ -4,12 +4,12 @@ _**Rapport du Projet informatique**_
 
 _Moutereau Ulysse et Belin Lolane_
 
-Pour commencer notre projet, nous avons d’abord travaillé ensemble pour partir sur les mêmes bases.
+   Pour commencer notre projet, nous avons d’abord travaillé ensemble pour partir sur les mêmes bases.
 Il s’agissait d’avoir la même lecture du document à l’aide du module panda. La lecture s’est fait facilement et en utilisant le ; comme séparateur. Un print de l’objet que la lecture nous renvoyait nous a permis de comprendre la nature de cet objet pour ensuite pouvoir le traiter. La première chose à faire a été de séparer les différents attributs des données : c’est-à-dire créer une liste contenant toutes les valeurs d’un même attribut (ID, temp, lum etc.). 
 
-Une fonction capable de répartir les valeurs de chacune de ces listes dans un tableau en les classant par leurs numéros de capteur (ID), s’est révélée nécessaire. Cette fonction de séparation de capteurs nous renvoie alors un tableau dans lequel les colonnes représentes les différents capteurs et les lignes les relevés de données de ces capteurs comme suit Tableau = [Capteur1 = [premier jeu de valeur du capteur 1 = [noiseA, tempA,..], [noiseB, tempB,…]], Capteur 2 = […],…].
+   Une fonction capable de répartir les valeurs de chacune de ces listes dans un tableau en les classant par leurs numéros de capteur (ID), s’est révélée nécessaire. Cette fonction de séparation de capteurs nous renvoie alors un tableau dans lequel les colonnes représentes les différents capteurs et les lignes les relevés de données de ces capteurs comme suit Tableau = [Capteur1 = [premier jeu de valeur du capteur 1 = [noiseA, tempA,..], [noiseB, tempB,…]], Capteur 2 = […],…].
 
-À partir de là, nous nous sommes séparé le travail lors de sessions communes où l’on pouvait s’entre aider facilement. Chaque session était alors ponctuée par une mise en commun du travail grâce à une sauvegarde github en utilisant github desktop. 
+   À partir de là, nous nous sommes séparé le travail lors de sessions communes où l’on pouvait s’entre aider facilement. Chaque session était alors ponctuée par une mise en commun du travail grâce à une sauvegarde github en utilisant github desktop. 
 
 Légende : Lolane en _italique_ et Ulysse en **gras**
 
@@ -73,7 +73,7 @@ Fonction toujours très longue. Sa complexité finale est en O(n^6)._
 Création d’une interaction avec l’utilisateur pour rendre le code plus vivant. Lancer le code fait apparaitre des dialogues guidant l’utilisateur en fonction de ce qu’il souhaite réaliser avec ces données.**
 
 
-Enfin il nous a fallu comprendre comment lancer ce programme depuis le power Shell de Windows. Pour cela il a fallu réinstaller les différents modules de python et en particulier trouver le moyen de revenir sur une version de pyplot antérieure capable d’être lue par le power Shell. 
+   Enfin il nous a fallu comprendre comment lancer ce programme depuis le power Shell de Windows. Pour cela il a fallu réinstaller les différents modules de python et en particulier trouver le moyen de revenir sur une version de pyplot antérieure capable d’être lue par le power Shell. 
 
 
 
