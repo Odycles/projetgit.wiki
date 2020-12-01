@@ -11,7 +11,7 @@ Une fonction capable de répartir les valeurs de chacune de ces listes dans un t
 
 À partir de là, nous nous sommes séparé le travail lors de sessions communes où l’on pouvait s’entre aider facilement. Chaque session était alors ponctuée par une mise en commun du travail grâce à une sauvegarde github en utilisant github desktop. 
 
-Légende : Lolane en __italique __ et Ulysse en **gras**
+Légende : Lolane en __italique__ et Ulysse en **gras**
 
 28 Octobre 2020
 
@@ -23,7 +23,7 @@ Principe de la fonction pour la corrélation :
 -Créer une liste vide pour les dates ainsi qu’une liste vide de plus pour chaque capteur. 
 -Principe : compare les valeurs en date pour chacun des capteurs et prends la date la plus petite, la date la plus petite s’inscrit dans la liste vierge des dates et la valeur correspondant à la plus petite date en train d’être comparée est ajoutée à la liste du capteur correspondant. Pour les autres capteurs, une fonction d’interpolation linéaire entre la valeur correspondant à la date comparée et la valeur suivante est utilisée pour créer un point intermédiaire se situant à la plus petite date. Le capteur à laquelle la plus petite date correspond passe alors à sa valeur/date suivante.
 Problème d’interpolation : J’avais collé année, mois, jour, heure, minute, seconde en un entier, l’entier date ne suivait donc pas  une évolution linéaire à la vraie évolution, du coup les données incrémentées étaient complètement fausse.
-Implémentation d’une fonction, nommée def_time, capable de transformer une liste de dates sous forme de string en liste de date au format datetime.datetime() compréhensible sous python et plus facile à manipulé. __
+Implémentation d’une fonction, nommée def_time, capable de transformer une liste de dates sous forme de string en liste de date au format datetime.datetime() compréhensible sous python et plus facile à manipulé.__
 
 **Implémentation d’une fonction Trace capable de tracer une donnée d’un capteur sur toute l’étendue de temps qui est proposé par le fichier csv en convertissant les date au format datetime.datime(). 
 Amélioration de la fonction Trace pour qu’elle puisse se restreindre au tracé d’une donnée d’un capteur entre deux dates arguments. La complexité finale de Trace sera en O(n).
@@ -32,45 +32,45 @@ Décision prise de convertir les dates en jour depuis le premier jour de mesure 
 
 11 novembre 2020
 
-_Pour régler mes problèmes d’interpolation rencontré précédemment, je transforme le format temps en nombre de seconde depuis 1970 (utilisation datetime et calendar)_
-_Réglage de petits problèmes de code (correction de 0 en 1 …)_
-_Autre problème d’interpolation : Les dernières valeurs implémentées sont complètement fausses car elles ne se retrouvent pas entre deux valeurs mais bien après et donc créer des pics aberrant en fin de courbe. Je demande donc de ne pas faire d’interpolation pour les dernières valeurs des listes mais de répéter les dernières ‘’vraies’’ valeurs à la place._
+__Pour régler mes problèmes d’interpolation rencontré précédemment, je transforme le format temps en nombre de seconde depuis 1970 (utilisation datetime et calendar)
+Réglage de petits problèmes de code (correction de 0 en 1 …)
+Autre problème d’interpolation : Les dernières valeurs implémentées sont complètement fausses car elles ne se retrouvent pas entre deux valeurs mais bien après et donc créer des pics aberrant en fin de courbe. Je demande donc de ne pas faire d’interpolation pour les dernières valeurs des listes mais de répéter les dernières ‘’vraies’’ valeurs à la place.__
 
-**Création, après recherches, de fonctions permettant le calcul de l’indice humidex. **
-**La fonction Trace ne permettait alors pas de tracer l’indice humidex dans le temps. L’ajout d’une nouvelle colonne contenant à la liste des données du capteurs contenant les indices humidex calculés à chaque date a permis de pallier à ce problème.**
+**Création, après recherches, de fonctions permettant le calcul de l’indice humidex. 
+La fonction Trace ne permettait alors pas de tracer l’indice humidex dans le temps. L’ajout d’une nouvelle colonne contenant à la liste des données du capteurs contenant les indices humidex calculés à chaque date a permis de pallier à ce problème.**
 
 12 novembre 2020
 
-_Peut désormais prendre jusqu’à 6 capteurs (encore des problèmes de code avant l’affichage)_
-_Prend en entrée de 0 à 5 pour les capteurs (et toujours pas 1 à 6)_
-_Essaie de labéliser les courbes sur l’affichage (sans grand succès)_
-_Prend en entrée le nom de la valeur et plus un numéro_
+__Peut désormais prendre jusqu’à 6 capteurs (encore des problèmes de code avant l’affichage)
+Prend en entrée de 0 à 5 pour les capteurs (et toujours pas 1 à 6)
+Essaie de labéliser les courbes sur l’affichage (sans grand succès)
+Prend en entrée le nom de la valeur et plus un numéro__
 
-**Implémentation de fonctions permettant de calculer les moyennes, médianes, variance et écart type des jeux de données des capteurs.**
-**Création d’une fonction All_stats permettant d’afficher toutes ces valeurs sous forme de texte pour mieux les comparer. Ajout d’un arrondi à deux chiffres après la virgule pour toutes ses valeurs et les rendre plus lisibles.**
-**Une relecture des consignes a révélé l’impossibilité d’utiliser les fonctions de python. Il a fallu alors réimplanter les fonctions de moyennes de liste, de médiane et de variance. **
+**Implémentation de fonctions permettant de calculer les moyennes, médianes, variance et écart type des jeux de données des capteurs.
+Création d’une fonction All_stats permettant d’afficher toutes ces valeurs sous forme de texte pour mieux les comparer. Ajout d’un arrondi à deux chiffres après la virgule pour toutes ses valeurs et les rendre plus lisibles.
+Une relecture des consignes a révélé l’impossibilité d’utiliser les fonctions de python. Il a fallu alors réimplanter les fonctions de moyennes de liste, de médiane et de variance.**
 
 17 novembre 2020
 
-_Réussi à labéliser les courbes ainsi que l’axe des abscisses et des ordonnées_
-_Prend en entrée la liste de capteur de 1 à 6 pour les capteurs_
-_Règle les problèmes d’incrémentation (ferme enfin les boucles while pour les affichages de plus de 4_
-_capteurs)_
-_Problème rencontré : La fonction lors de plus de 4 capteurs à corréler mais énormément de temps à se finir, en effet ma fonction a une complexité en temps de O(n^(nombre de capteur)). J’essaie donc de transformer les whiles imbriqués les whiles en if mais n’y arrive pas et abandonne l’idée._
-_Problème rencontré : Toujours des problèmes avec ma fonction d’interpolation (fait des pics bizarres toujours au même endroit dès que le capteur 5 est impliqué et fait beaucoup de bruits)_
+__Réussi à labéliser les courbes ainsi que l’axe des abscisses et des ordonnées
+Prend en entrée la liste de capteur de 1 à 6 pour les capteurs
+Règle les problèmes d’incrémentation (ferme enfin les boucles while pour les affichages de plus de 4
+capteurs)
+Problème rencontré : La fonction lors de plus de 4 capteurs à corréler mais énormément de temps à se finir, en effet ma fonction a une complexité en temps de O(n^(nombre de capteur)). J’essaie donc de transformer les whiles imbriqués les whiles en if mais n’y arrive pas et abandonne l’idée.
+Problème rencontré : Toujours des problèmes avec ma fonction d’interpolation (fait des pics bizarres toujours au même endroit dès que le capteur 5 est impliqué et fait beaucoup de bruits)__
 
-**Implémentations d’une fonction de covariance.**
-**Utilisation de la covariance pour créer une fonction renvoyant l’indice de corrélation entre deux données.**
-**Début d’implémentation d’une fonction de détection d’anomalie. Première anomalie traitée : l’arrêt de fonctionnement d’un capteur. **
-**Travailler à partir de la fonction Trace était plus facile pour mettre en évidence les anomalies. Modification et copie de la fonction Trace renommée Detection_anomalie pour qu’elle puisse surligner en rouge les passage d’arrêt du capteur.**
+**Implémentations d’une fonction de covariance.
+Utilisation de la covariance pour créer une fonction renvoyant l’indice de corrélation entre deux données.
+Début d’implémentation d’une fonction de détection d’anomalie. Première anomalie traitée : l’arrêt de fonctionnement d’un capteur. 
+Travailler à partir de la fonction Trace était plus facile pour mettre en évidence les anomalies. Modification et copie de la fonction Trace renommée Detection_anomalie pour qu’elle puisse surligner en rouge les passage d’arrêt du capteur.**
 
 24 novembre 2020
 
-_Remplace ma fonction d’interpolation par une fonction qui répète juste les valeurs précédentes à la place d’en créer une intermédiaire : Plus de pics bizarres ni de bruit_
-_Fonction toujours très longue. Sa complexité finale est en O(n^6)._
+__Remplace ma fonction d’interpolation par une fonction qui répète juste les valeurs précédentes à la place d’en créer une intermédiaire : Plus de pics bizarres ni de bruit
+Fonction toujours très longue. Sa complexité finale est en O(n^6).__
 
-**Fin de l’implémentation de la détection d’anomalies. Ajout d’une vérification des valeurs. La fonction repasse en jaunes les valeurs situées à une distance à la moyenne de plus de trois fois l’écart-type. Ces valeurs peuvent être considérés comme aberrantes.**
-**Création d’une interaction avec l’utilisateur pour rendre le code plus vivant. Lancer le code fait apparaitre des dialogues guidant l’utilisateur en fonction de ce qu’il souhaite réaliser avec ces données.**
+**Fin de l’implémentation de la détection d’anomalies. Ajout d’une vérification des valeurs. La fonction repasse en jaunes les valeurs situées à une distance à la moyenne de plus de trois fois l’écart-type. Ces valeurs peuvent être considérés comme aberrantes.
+Création d’une interaction avec l’utilisateur pour rendre le code plus vivant. Lancer le code fait apparaitre des dialogues guidant l’utilisateur en fonction de ce qu’il souhaite réaliser avec ces données.**
 
 	Enfin il nous a fallu comprendre comment lancer ce programme depuis le power Shell de Windows. Pour cela il a fallu réinstaller les différents modules de python et en particulier trouver le moyen de revenir sur une version de pyplot antérieure capable d’être lue par le power Shell. 
 
