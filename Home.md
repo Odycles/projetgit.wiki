@@ -13,7 +13,7 @@ Il s’agissait d’avoir la même lecture du document à l’aide du module pan
 
 Légende : Lolane en _italique_ et Ulysse en **gras**
 
-28 Octobre 2020
+1. 28 Octobre 2020
 
 _Implémentation de la fonction fonction heure_nouveau() : affichage des courbes de plusieurs capteurs pour une même donnée (temp, co2…) :
 Prend en entrée une liste de nombre (pour les capteurs à corréler) (Problème : va de 0 à 4 et non de 1 à 6) et un numéro (pour la donnée à corréler : Problème : ne prend pas son nom)
@@ -30,7 +30,7 @@ Amélioration de la fonction Trace pour qu’elle puisse se restreindre au trac�
 Difficulté rencontrée avec les abscisses : l’écriture des dates ne permettait pas une bonne visibilité. 
 Décision prise de convertir les dates en jour depuis le premier jour de mesure du capteur pour une meilleure lisibilité du temps.**
 
-11 novembre 2020
+2. 11 novembre 2020
 
 _Pour régler mes problèmes d’interpolation rencontré précédemment, je transforme le format temps en nombre de seconde depuis 1970 (utilisation datetime et calendar)
 Réglage de petits problèmes de code (correction de 0 en 1 …)
@@ -39,7 +39,7 @@ Autre problème d’interpolation : Les dernières valeurs implémentées sont c
 **Création, après recherches, de fonctions permettant le calcul de l’indice humidex. 
 La fonction Trace ne permettait alors pas de tracer l’indice humidex dans le temps. L’ajout d’une nouvelle colonne contenant à la liste des données du capteurs contenant les indices humidex calculés à chaque date a permis de pallier à ce problème.**
 
-12 novembre 2020
+3. 12 novembre 2020
 
 _Peut désormais prendre jusqu’à 6 capteurs (encore des problèmes de code avant l’affichage)
 Prend en entrée de 0 à 5 pour les capteurs (et toujours pas 1 à 6)
@@ -50,7 +50,7 @@ Prend en entrée le nom de la valeur et plus un numéro_
 Création d’une fonction All_stats permettant d’afficher toutes ces valeurs sous forme de texte pour mieux les comparer. Ajout d’un arrondi à deux chiffres après la virgule pour toutes ses valeurs et les rendre plus lisibles.
 Une relecture des consignes a révélé l’impossibilité d’utiliser les fonctions de python. Il a fallu alors réimplanter les fonctions de moyennes de liste, de médiane et de variance.**
 
-17 novembre 2020
+4. 17 novembre 2020
 
 _Réussi à labéliser les courbes ainsi que l’axe des abscisses et des ordonnées
 Prend en entrée la liste de capteur de 1 à 6 pour les capteurs
@@ -64,7 +64,7 @@ Utilisation de la covariance pour créer une fonction renvoyant l’indice de co
 Début d’implémentation d’une fonction de détection d’anomalie. Première anomalie traitée : l’arrêt de fonctionnement d’un capteur. 
 Travailler à partir de la fonction Trace était plus facile pour mettre en évidence les anomalies. Modification et copie de la fonction Trace renommée Detection_anomalie pour qu’elle puisse surligner en rouge les passage d’arrêt du capteur.**
 
-24 novembre 2020
+5. 24 novembre 2020
 
 _Remplace ma fonction d’interpolation par une fonction qui répète juste les valeurs précédentes à la place d’en créer une intermédiaire : Plus de pics bizarres ni de bruit
 Fonction toujours très longue. Sa complexité finale est en O(n^6)._
