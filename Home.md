@@ -4,14 +4,18 @@ _**Rapport du Projet informatique**_
 
 _Moutereau Ulysse et Belin Lolane_
 
-*    Pour commencer notre projet, nous avons d’abord travaillé ensemble pour partir sur les mêmes bases.
+Pour commencer notre projet, nous avons d’abord travaillé ensemble pour partir sur les mêmes bases.
 Il s’agissait d’avoir la même lecture du document à l’aide du module panda. La lecture s’est fait facilement et en utilisant le ; comme séparateur. Un print de l’objet que la lecture nous renvoyait nous a permis de comprendre la nature de cet objet pour ensuite pouvoir le traiter. La première chose à faire a été de séparer les différents attributs des données : c’est-à-dire créer une liste contenant toutes les valeurs d’un même attribut (ID, temp, lum etc.). 
 
    Une fonction capable de répartir les valeurs de chacune de ces listes dans un tableau en les classant par leurs numéros de capteur (ID), s’est révélée nécessaire. Cette fonction de séparation de capteurs nous renvoie alors un tableau dans lequel les colonnes représentes les différents capteurs et les lignes les relevés de données de ces capteurs comme suit Tableau = [Capteur1 = [premier jeu de valeur du capteur 1 = [noiseA, tempA,..], [noiseB, tempB,…]], Capteur 2 = […],…].
 
    À partir de là, nous nous sommes séparé le travail lors de sessions communes où l’on pouvait s’entre aider facilement. Chaque session était alors ponctuée par une mise en commun du travail grâce à une sauvegarde github en utilisant github desktop. 
 
+***
+
 Légende : Lolane en _italique_ et Ulysse en **gras**
+
+***
 
 * 28 Octobre 2020
 
@@ -30,6 +34,8 @@ Amélioration de la fonction Trace pour qu’elle puisse se restreindre au trac�
 Difficulté rencontrée avec les abscisses : l’écriture des dates ne permettait pas une bonne visibilité. 
 Décision prise de convertir les dates en jour depuis le premier jour de mesure du capteur pour une meilleure lisibilité du temps.**
 
+***
+
 * 11 novembre 2020
 
 _Pour régler mes problèmes d’interpolation rencontré précédemment, je transforme le format temps en nombre de seconde depuis 1970 (utilisation datetime et calendar)
@@ -38,6 +44,8 @@ Autre problème d’interpolation : Les dernières valeurs implémentées sont c
 
 **Création, après recherches, de fonctions permettant le calcul de l’indice humidex. 
 La fonction Trace ne permettait alors pas de tracer l’indice humidex dans le temps. L’ajout d’une nouvelle colonne contenant à la liste des données du capteurs contenant les indices humidex calculés à chaque date a permis de pallier à ce problème.**
+
+***
 
 * 12 novembre 2020
 
@@ -52,6 +60,8 @@ Une relecture des consignes a révélé l’impossibilité d’utiliser les fonc
 
 * 17 novembre 2020
 
+***
+
 _Réussi à labéliser les courbes ainsi que l’axe des abscisses et des ordonnées
 Prend en entrée la liste de capteur de 1 à 6 pour les capteurs
 Règle les problèmes d’incrémentation (ferme enfin les boucles while pour les affichages de plus de 4
@@ -64,6 +74,8 @@ Utilisation de la covariance pour créer une fonction renvoyant l’indice de co
 Début d’implémentation d’une fonction de détection d’anomalie. Première anomalie traitée : l’arrêt de fonctionnement d’un capteur. 
 Travailler à partir de la fonction Trace était plus facile pour mettre en évidence les anomalies. Modification et copie de la fonction Trace renommée Detection_anomalie pour qu’elle puisse surligner en rouge les passage d’arrêt du capteur.**
 
+***
+
 * 24 novembre 2020
 
 _Remplace ma fonction d’interpolation par une fonction qui répète juste les valeurs précédentes à la place d’en créer une intermédiaire : Plus de pics bizarres ni de bruit
@@ -72,6 +84,7 @@ Fonction toujours très longue. Sa complexité finale est en O(n^6)._
 **Fin de l’implémentation de la détection d’anomalies. Ajout d’une vérification des valeurs. La fonction repasse en jaunes les valeurs situées à une distance à la moyenne de plus de trois fois l’écart-type. Ces valeurs peuvent être considérés comme aberrantes.
 Création d’une interaction avec l’utilisateur pour rendre le code plus vivant. Lancer le code fait apparaitre des dialogues guidant l’utilisateur en fonction de ce qu’il souhaite réaliser avec ces données.**
 
+***
 
 *    Enfin il nous a fallu comprendre comment lancer ce programme depuis le power Shell de Windows. Pour cela il a fallu réinstaller les différents modules de python et en particulier trouver le moyen de revenir sur une version de pyplot antérieure capable d’être lue par le power Shell. 
 
