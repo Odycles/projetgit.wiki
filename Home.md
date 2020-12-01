@@ -4,30 +4,31 @@ _**Rapport du Projet informatique**_
 
 _Moutereau Ulysse et Belin Lolane_
 
-	Pour commencer notre projet, nous avons d’abord travaillé ensemble pour partir sur les mêmes bases.
-	Il s’agissait d’avoir la même lecture du document à l’aide du module panda. La lecture s’est fait facilement et en utilisant le ; comme séparateur. Un print de l’objet que la lecture nous renvoyait nous a permis de comprendre la nature de cet objet pour ensuite pouvoir le traiter. La première chose à faire a été de séparer les différents attributs des données : c’est-à-dire créer une liste contenant toutes les valeurs d’un même attribut (ID, temp, lum etc.). 
-	Une fonction capable de répartir les valeurs de chacune de ces listes dans un tableau en les classant par leurs numéros de capteur (ID), s’est révélée nécessaire. Cette fonction de séparation de capteurs nous renvoie alors un tableau dans lequel les colonnes représentes les différents capteurs et les lignes les relevés de données de ces capteurs comme suit Tableau = [Capteur1 = [premier jeu de valeur du capteur 1 = [noiseA, tempA,..], [noiseB, tempB,…]], Capteur 2 = […],…].
+Pour commencer notre projet, nous avons d’abord travaillé ensemble pour partir sur les mêmes bases.
+Il s’agissait d’avoir la même lecture du document à l’aide du module panda. La lecture s’est fait facilement et en utilisant le ; comme séparateur. Un print de l’objet que la lecture nous renvoyait nous a permis de comprendre la nature de cet objet pour ensuite pouvoir le traiter. La première chose à faire a été de séparer les différents attributs des données : c’est-à-dire créer une liste contenant toutes les valeurs d’un même attribut (ID, temp, lum etc.). 
 
-	À partir de là, nous nous sommes séparé le travail lors de sessions communes où l’on pouvait s’entre aider facilement. Chaque session était alors ponctuée par une mise en commun du travail grâce à une sauvegarde github en utilisant github desktop. 
+Une fonction capable de répartir les valeurs de chacune de ces listes dans un tableau en les classant par leurs numéros de capteur (ID), s’est révélée nécessaire. Cette fonction de séparation de capteurs nous renvoie alors un tableau dans lequel les colonnes représentes les différents capteurs et les lignes les relevés de données de ces capteurs comme suit Tableau = [Capteur1 = [premier jeu de valeur du capteur 1 = [noiseA, tempA,..], [noiseB, tempB,…]], Capteur 2 = […],…].
 
-Légende : Lolane en __italique __et Ulysse en **gras**
+À partir de là, nous nous sommes séparé le travail lors de sessions communes où l’on pouvait s’entre aider facilement. Chaque session était alors ponctuée par une mise en commun du travail grâce à une sauvegarde github en utilisant github desktop. 
+
+Légende : Lolane en __italique __ et Ulysse en **gras**
 
 28 Octobre 2020
 
-_Implémentation de la fonction fonction heure_nouveau() : affichage des courbes de plusieurs capteurs pour une même donnée (temp, co2…) :_
-_Prend en entrée une liste de nombre (pour les capteurs à corréler) (Problème : va de 0 à 4 et non de 1 à 6) et un numéro (pour la donnée à corréler : Problème : ne prend pas son nom)_
-_Prend jusqu’à 5 capteurs (j’avais oublié le 6 ème)_
-_Problème à partir de 4 capteurs (très long : boucle qui tourne à l’infini car j’ai oublié l’incrémentation)_
-_Principe de la fonction pour la corrélation : _
-_-Créer une liste vide pour les dates ainsi qu’une liste vide de plus pour chaque capteur. _
-_-Principe : compare les valeurs en date pour chacun des capteurs et prends la date la plus petite, la date la plus petite s’inscrit dans la liste vierge des dates et la valeur correspondant à la plus petite date en train d’être comparée est ajoutée à la liste du capteur correspondant. Pour les autres capteurs, une fonction d’interpolation linéaire entre la valeur correspondant à la date comparée et la valeur suivante est utilisée pour créer un point intermédiaire se situant à la plus petite date. Le capteur à laquelle la plus petite date correspond passe alors à sa valeur/date suivante._
-_Problème d’interpolation : J’avais collé année, mois, jour, heure, minute, seconde en un entier, l’entier date ne suivait donc pas  une évolution linéaire à la vraie évolution, du coup les données incrémentées étaient complètement fausse._
-_Implémentation d’une fonction, nommée def_time, capable de transformer une liste de dates sous forme de string en liste de date au format datetime.datetime() compréhensible sous python et plus facile à manipulé. _
+__Implémentation de la fonction fonction heure_nouveau() : affichage des courbes de plusieurs capteurs pour une même donnée (temp, co2…) :
+Prend en entrée une liste de nombre (pour les capteurs à corréler) (Problème : va de 0 à 4 et non de 1 à 6) et un numéro (pour la donnée à corréler : Problème : ne prend pas son nom)
+Prend jusqu’à 5 capteurs (j’avais oublié le 6 ème)
+Problème à partir de 4 capteurs (très long : boucle qui tourne à l’infini car j’ai oublié l’incrémentation)
+Principe de la fonction pour la corrélation : 
+-Créer une liste vide pour les dates ainsi qu’une liste vide de plus pour chaque capteur. 
+-Principe : compare les valeurs en date pour chacun des capteurs et prends la date la plus petite, la date la plus petite s’inscrit dans la liste vierge des dates et la valeur correspondant à la plus petite date en train d’être comparée est ajoutée à la liste du capteur correspondant. Pour les autres capteurs, une fonction d’interpolation linéaire entre la valeur correspondant à la date comparée et la valeur suivante est utilisée pour créer un point intermédiaire se situant à la plus petite date. Le capteur à laquelle la plus petite date correspond passe alors à sa valeur/date suivante.
+Problème d’interpolation : J’avais collé année, mois, jour, heure, minute, seconde en un entier, l’entier date ne suivait donc pas  une évolution linéaire à la vraie évolution, du coup les données incrémentées étaient complètement fausse.
+Implémentation d’une fonction, nommée def_time, capable de transformer une liste de dates sous forme de string en liste de date au format datetime.datetime() compréhensible sous python et plus facile à manipulé. __
 
-**Implémentation d’une fonction Trace capable de tracer une donnée d’un capteur sur toute l’étendue de temps qui est proposé par le fichier csv en convertissant les date au format datetime.datime(). **
-**Amélioration de la fonction Trace pour qu’elle puisse se restreindre au tracé d’une donnée d’un capteur entre deux dates arguments. La complexité finale de Trace sera en O(n).**
-**Difficulté rencontrée avec les abscisses : l’écriture des dates ne permettait pas une bonne visibilité. **
-**Décision prise de convertir les dates en jour depuis le premier jour de mesure du capteur pour une meilleure lisibilité du temps.**
+**Implémentation d’une fonction Trace capable de tracer une donnée d’un capteur sur toute l’étendue de temps qui est proposé par le fichier csv en convertissant les date au format datetime.datime(). 
+Amélioration de la fonction Trace pour qu’elle puisse se restreindre au tracé d’une donnée d’un capteur entre deux dates arguments. La complexité finale de Trace sera en O(n).
+Difficulté rencontrée avec les abscisses : l’écriture des dates ne permettait pas une bonne visibilité. 
+Décision prise de convertir les dates en jour depuis le premier jour de mesure du capteur pour une meilleure lisibilité du temps.**
 
 11 novembre 2020
 
