@@ -86,7 +86,7 @@ Création d’une interaction avec l’utilisateur pour rendre le code plus viva
 
 ***
 
-*    Enfin il nous a fallu comprendre comment lancer ce programme depuis le power Shell de Windows. Pour cela il a fallu réinstaller les différents modules de python et en particulier trouver le moyen de revenir sur une version de pyplot antérieure capable d’être lue par le power Shell. 
+Enfin il nous a fallu comprendre comment lancer ce programme depuis le power Shell de Windows. Pour cela il a fallu réinstaller les différents modules de python et en particulier trouver le moyen de revenir sur une version de pyplot antérieure capable d’être lue par le power Shell. 
 
 
 
